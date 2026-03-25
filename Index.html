@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Earn daily rewards! Invest in Naira and get daily payouts. Withdraw via PayPal, Moniepoint, or Opay.">
+    <meta name="theme-color" content="#667eea">
+    <title>RewardPlatform - Invest & Earn Daily Rewards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .hero {
+            padding: 4rem 1.5rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        .highlight {
+            color: #ffd700;
+        }
+
+        .btn-cta {
+            background: #ffd700;
+            color: #333;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .features {
+            background: white;
+            padding: 4rem 1.5rem;
+        }
+
+        .features h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 4rem 1.5rem;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content ul {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .about-content li {
+            margin: 1rem 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-content h2, .modal-content h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        .success-msg {
+            color: #27ae60;
+        }
+
+        .dashboard {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .bonus-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .stats-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+            display: inline-block;
+        }
+
+        .stats-card p {
+            margin: 0.8rem 0;
+            color: #555;
+        }
+
+        .recharge-btn, .withdraw-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .recharge-btn {
+            background: #f39c12;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .bank-details {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .bank-details p {
+            margin: 0.5rem 0;
+        }
+
+        .copy-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .investment-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">💰 RewardPlatform</div>
+            <div class="nav-links">
+                <a onclick="showHome()">Home</a>
+                <a onclick="showFeatures()">Features</a>
+                <a id="authLink" onclick="showAuthModal()">Sign Up / Login</a>
+                <a id="dashboardLink" class="hidden" onclick="showDashboard()">Dashboard</a>
+                <a id="logoutLink" class="hidden" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage">
+        <section class="hero">
+            <div class="container">
+                <h1>Invest in Naira & Earn <span class="highlight">Daily Rewards</span></h1>
+                <p>Recharge ₦3,000 and earn ₦1,000 every day! Higher investment = Higher daily rewards. Withdraw via PayPal, Moniepoint, or Opay.</p>
+                <button onclick="showAuthModal()" class="btn-cta">Get Started</button>
+                <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                    <span>💰 ₦3,000 = ₦1,000/day</span>
+                    <span>💰 ₦10,000 = ₦3,500/day</span>
+                    <span>💰 ₦50,000 = ₦18,000/day</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="featuresSection" class="features">
+            <div class="container">
+                <h2>How It Works</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>1. Recharge</h3>
+                        <p>Invest ₦3,000 minimum to start earning daily</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>2. Earn Daily</h3>
+                        <p>Get paid every day based on your investment</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>3. Withdraw</h3>
+                        <p>Cash out via PayPal, Moniepoint, or Opay</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>4. Refer & Earn</h3>
+                        <p>Get ₦1,000 per referral</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <div class="about-content">
+                    <h2>Investment Plans</h2>
+                    <ul>
+                        <li>✅ <strong>₦3,000</strong> → ₦1,000 daily (33% daily return)</li>
+                        <li>✅ <strong>₦10,000</strong> → ₦3,500 daily (35% daily return)</li>
+                        <li>✅ <strong>₦20,000</strong> → ₦7,000 daily (35% daily return)</li>
+                        <li>✅ <strong>₦50,000</strong> → ₦18,000 daily (36% daily return)</li>
+                        <li>✅ <strong>₦100,000+</strong> → ₦40,000 daily (40% daily return)</li>
+                        <li>✅ Minimum recharge: ₦3,000</li>
+                        <li>✅ Withdraw via PayPal • Moniepoint • Opay</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="hidden">
+        <div class="dashboard">
+            <div class="welcome-card" id="welcomeBanner">
+                <h2 id="welcomeMessage">Welcome!</h2>
+                <div id="bonusDisplay"></div>
+            </div>
+            
+            <div class="stats-card">
+                <h3>💰 Wallet Balance (₦)</h3>
+                <p><strong>Available Balance:</strong> ₦<span id="availableBalance">0</span></p>
+                <p><strong>Total Earned:</strong> ₦<span id="totalEarnings">0</span></p>
+                <p><strong>Total Invested:</strong> ₦<span id="totalInvested">0</span></p>
+                <p><strong>Reward Points:</strong> <span id="rewardPoints">0</span></p>
+                <button class="recharge-btn" onclick="showRechargeModal()">➕ Recharge / Invest</button>
+                <button class="withdraw-btn" onclick="showWithdrawModal()">💸 Withdraw</button>
+            </div>
+            
+            <div class="stats-card">
+                <h3>📊 Active Investments</h3>
+                <div id="activeInvestments"></div>
+            </div>
+            
+            <div class="stats-card">
+                <h3>📈 Daily Rewards History</h3>
+                <div id="dailyRewardsHistory" style="max-height:200px; overflow-y:auto;"></div>
+            </div>
+            
+            <div class="stats-card">
+                <h3>🏦 Linked Accounts</h3>
+                <div id="linkedAccountsDisplay"></div>
+                <button onclick="showLinkAccountModal()" style="margin-top:10px; background:#3498db;">+ Link Payment Account</button>
+            </div>
+            
+            <div class="stats-card">
+                <h3>📋 Withdrawal History</h3>
+                <div id="withdrawalHistory" style="max-height:200px; overflow-y:auto;"></div>
+            </div>
+            
+            <div class="stats-card">
+                <h3>🔗 Referral Program</h3>
+                <p><strong>Your Referral Link:</strong></p>
+                <input type="text" id="referralLink" readonly style="width:100%; padding:8px; border:1px solid #ddd; border-radius:8px;">
+                <button onclick="copyReferralLink()" style="background:#667eea; padding:8px 16px; margin-top:5px;">Copy Link</button>
+                <p><strong>Friends Referred:</strong> <span id="referralCount">0</span></p>
+                <p><strong>Referral Earnings:</strong> ₦<span id="referralEarnings">0</span></p>
+            </div>
+            
+            <button onclick="logout()" style="width:100%; background:#e74c3c; color:white; border:none; padding:12px; border-radius:10px; cursor:pointer;">Logout</button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <div id="signupForm">
+                <h2>Create Account</h2>
+                <input type="text" id="signupUsername" placeholder="Username">
+                <input type="email" id="signupEmail" placeholder="Email">
+                <input type="password" id="signupPassword" placeholder="Password (min 8 characters)">
+                <button onclick="signup()">Sign Up</button>
+                <div class="switch-link" style="text-align:center; margin-top:1rem;">
+                    Already have an account? <a onclick="switchToLogin()" style="color:#667eea; cursor:pointer;">Login</a>
+                </div>
+                <div id="signupError" class="error-msg"></div>
+            </div>
+            <div id="loginForm" class="hidden">
+                <h2>Login</h2>
+                <input type="email" id="loginEmail" placeholder="Email">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button onclick="login()">Login</button>
+                <div class="switch-link" style="text-align:center; margin-top:1rem;">
+                    No account? <a onclick="switchToSignup()" style="color:#667eea; cursor:pointer;">Sign Up</a>
+                </div>
+                <div id="loginError" class="error-msg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recharge Modal -->
+    <div id="rechargeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRechargeModal()">&times;</span>
+            <h2>💰 Recharge / Invest</h2>
+            <p>Invest in Naira and earn daily rewards!</p>
+            
+            <h3>Select Investment Amount:</h3>
+            <div onclick="selectInvestmentAmount(3000)" class="payment-method" id="invest3000">
+                <div class="info">
+                    <div class="name">₦3,000</div>
+                    <div>Earn ₦1,000 daily</div>
+                </div>
+            </div>
+            <div onclick="selectInvestmentAmount(10000)" class="payment-method" id="invest10000">
+                <div class="info">
+                    <div class="name">₦10,000</div>
+                    <div>Earn ₦3,500 daily</div>
+                </div>
+            </div>
+            <div onclick="selectInvestmentAmount(20000)" class="payment-method" id="invest20000">
+                <div class="info">
+                    <div class="name">₦20,000</div>
+                    <div>Earn ₦7,000 daily</div>
+                </div>
+            </div>
+            <div onclick="selectInvestmentAmount(50000)" class="payment-method" id="invest50000">
+                <div class="info">
+                    <div class="name">₦50,000</div>
+                    <div>Earn ₦18,000 daily</div>
+                </div>
+            </div>
+            <div onclick="selectInvestmentAmount(100000)" class="payment-method" id="invest100000">
+                <div class="info">
+                    <div class="name">₦100,000+</div>
+                    <div>Earn ₦40,000 daily</div>
+                </div>
+            </div>
+            
+            <div>
+                <h3>Or Custom Amount:</h3>
+                <input type="number" id="customAmount" placeholder="Enter amount (min ₦3,000)">
+            </div>
+            
+            <button onclick="requestPaymentDetails()">Proceed to Payment</button>
+            <div id="rechargeError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Payment Details Modal (Time-limited) -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2>💳 Payment Details</h2>
+            <p>Send exactly <strong id="paymentAmount">₦0</strong> to the account below:</p>
+            
+            <div class="bank-details">
+                <p><strong>Bank:</strong> Moniepoint</p>
+                <p><strong>Account Number:</strong> <span id="accountNumber">7087960005</span> 
+                    <button class="copy-btn" onclick="copyAccountNumber()">Copy</button>
+                </p>
+                <p><strong>Account Name:</strong> Ahmad Olasupo</p>
+            </div>
+            
+            <div class="timer" id="timer">02:00</div>
+            <p style="text-align:center; font-size:0.8rem; color:#666;">⚠️ This account details expires in 2 minutes!</p>
+            
+            <button onclick="confirmPayment()">I Have Sent the Payment</button>
+            <div id="paymentError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeWithdrawModal()">&times;</span>
+            <h2>💸 Withdraw Funds</h2>
+            <p><strong>Available Balance:</strong> ₦<span id="withdrawBalance">0</span></p>
+            <p style="color:#666; font-size:0.9rem;">Minimum withdrawal: ₦1,000</p>
+            
+            <h3>Select Payment Method:</h3>
+            <div id="paymentMethodsList"></div>
+            
+            <h3>Amount:</h3>
+            <input type="number" id="withdrawAmount" placeholder="Enter amount (min ₦1,000)">
+            
+            <button onclick="requestWithdrawal()">Request Withdrawal</button>
+            <div id="withdrawError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Link Account Modal -->
+    <div id="linkAccountModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLinkAccountModal()">&times;</span>
+            <h2>🔗 Link Payment Account</h2>
+            
+            <h3>Select Payment Method:</h3>
+            <div onclick="selectPaymentMethod('paypal')" id="paypalOption" class="payment-method">
+                <div class="info">
+                    <div class="name">💳 PayPal</div>
+                    <div>Email address</div>
+                </div>
+            </div>
+            <div onclick="selectPaymentMethod('moniepoint')" id="moniepointOption" class="payment-method">
+                <div class="info">
+                    <div class="name">🏦 Moniepoint</div>
+                    <div>Account number or phone number</div>
+                </div>
+            </div>
+            <div onclick="selectPaymentMethod('opay')" id="opayOption" class="payment-method">
+                <div class="info">
+                    <div class="name">📱 Opay</div>
+                    <div>Phone number or User ID</div>
+                </div>
+            </div>
+            
+            <div id="accountDetailsFields" style="margin-top:1rem;"></div>
+            
+            <button onclick="saveLinkedAccount()">Save Account</button>
+            <div id="linkAccountError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 RewardPlatform. All rights reserved.</p>
+        <p>Invest in Naira • Earn Daily • Withdraw via PayPal, Moniepoint, Opay</p>
+    </footer>
+
+    <script>
+        // ============ DATA STORAGE ============
+        let users = JSON.parse(localStorage.getItem('rewardUsers')) || {};
+        let currentUser = localStorage.getItem('currentUser');
+        let referralCounts = JSON.parse(localStorage.getItem('referralCounts')) || {};
+        let withdrawals = JSON.parse(localStorage.getItem('withdrawals')) || {};
+        let pendingInvestment = null;
+        let timerInterval = null;
+        
+        // Daily reward rates (percentage of investment)
+        const dailyRates = {
+            3000: 1000,
+            10000: 3500,
+            20000: 7000,
+            50000: 18000,
+            100000: 40000
+        };
+        
+        function getDailyReward(amount) {
+            if (amount >= 100000) return 40000;
+            if (amount >= 50000) return 18000;
+            if (amount >= 20000) return 7000;
+            if (amount >= 10000) return 3500;
+            if (amount >= 3000) return 1000;
+            return 0;
+        }
+
+        // ============ UI FUNCTIONS ============
+        function showHome() {
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('dashboardPage').classList.add('hidden');
+        }
+
+        function showFeatures() {
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('dashboardPage').classList.add('hidden');
+            document.getElementById('featuresSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showDashboard() {
+            if (!currentUser || !users[currentUser]) {
+                showAuthModal();
+                return;
+            }
+            loadDashboard();
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('dashboardPage').classList.remove('hidden');
+            document.getElementById('authLink').classList.add('hidden');
+            document.getElementById('dashboardLink').classList.remove('hidden');
+            document.getElementById('logoutLink').classList.remove('hidden');
+        }
+
+        function loadDashboard() {
+            const user = users[currentUser];
+            if (!user) return;
+            
+            // Process daily rewards
+            processDailyRewards();
+            
+            const availableBalance = (user.totalEarnings || 0) - (user.withdrawnTotal || 0);
+            
+            document.getElementById('welcomeMessage').innerHTML = `Welcome back, ${user.username}! 🎉`;
+            document.getElementById('availableBalance').innerText = availableBalance.toFixed(2);
+            document.getElementById('totalEarnings').innerText = (user.totalEarnings || 0).toFixed(2);
+            document.getElementById('totalInvested').innerText = (user.totalInvested || 0).toFixed(2);
+            document.getElementById('rewardPoints').innerText = user.rewardPoints || 0;
+            
+            // Show welcome bonus if not claimed
+            if (!user.welcomeClaimed) {
+                document.getElementById('bonusDisplay').innerHTML = `
+                    <div class="bonus-amount">🎁 $50 WELCOME BONUS! 🎁</div>
+                    <p>Converted to ₦75,000 added to your balance!</p>
+                `;
+                user.welcomeClaimed = true;
+                user.totalEarnings = (user.totalEarnings || 0) + 75000;
+                user.rewardPoints = (user.rewardPoints || 0) + 500;
+                localStorage.setItem('rewardUsers', JSON.stringify(users));
+                loadDashboard();
+                return;
+            } else {
+                document.getElementById('bonusDisplay').innerHTML = `<p>✅ Welcome bonus already claimed!</p>`;
+            }
+            
+            // Display active investments
+            displayActiveInvestments();
+            
+            // Display daily rewards history
+            displayDailyRewardsHistory();
+            
+            // Display linked accounts
+            displayLinkedAccounts();
+            
+            // Display withdrawal history
+            displayWithdrawalHistory();
+            
+            // Set referral link
+            const referralLink = `${window.location.origin}${window.location.pathname}?ref=${user.referralCode || user.username}`;
+            document.getElementById('referralLink').value = referralLink;
+            document.getElementById('referralCount').innerText = referralCounts[user.email] || 0;
+            document.getElementById('referralEarnings').innerText = ((referralCounts[user.email] || 0) * 1000).toFixed(2);
+        }
+        
+        function processDailyRewards() {
+            const user = users[currentUser];
+            if (!user) return;
+            
+            const today = new Date().toDateString();
+            if (user.lastRewardDate === today) return;
+            
+            let totalDailyReward = 0;
+            
+            if (user.investments && user.investments.length > 0) {
+                user.investments.forEach(investment => {
+                    if (investment.active) {
+                        const dailyReward = getDailyReward(investment.amount);
+                        totalDailyReward += dailyReward;
+                        
+                        // Record daily reward
+                        if (!user.dailyRewards) user.dailyRewards = [];
+                        user.dailyRewards.push({
+                            date: new Date().toISOString(),
+                            investmentAmount: investment.amount,
+                            reward: dailyReward,
+                            investmentId: investment.id
+                        });
+                    }
+                });
+                
+                if (totalDailyReward > 0) {
+                    user.totalEarnings = (user.totalEarnings || 0) + totalDailyReward;
+                    user.lastRewardDate = today;
+                    localStorage.setItem('rewardUsers', JSON.stringify(users));
+                }
+            }
+        }
+        
+        function displayActiveInvestments() {
+            const user = users[currentUser];
+            const container = document.getElementById('activeInvestments');
+            
+            if (!user.investments || user.investments.length === 0) {
+                container.innerHTML = '<p style="color:#999;">No active investments. Recharge to start earning!</p>';
+                return;
+            }
+            
+            const activeInvestments = user.investments.filter(inv => inv.active);
+            if (activeInvestments.length === 0) {
+                container.innerHTML = '<p style="color:#999;">No active investments.</p>';
+                return;
+            }
+            
+            container.innerHTML = activeInvestments.map(inv => `
+                <div class="investment-item">
+                    <p><strong>💰 Invested:</strong> ₦${inv.amount.toLocaleString()}</p>
+                    <p><strong>📈 Daily Reward:</strong> ₦${getDailyReward(inv.amount).toLocaleString()}</p>
+                    <p><strong>📅 Started:</strong> ${new Date(inv.date).toLocaleDateString()}</p>
+                    <p><strong>✅ Status:</strong> Active</p>
+                </div>
+            `).join('');
+        }
+        
+        function displayDailyRewardsHistory() {
+            const user = users[currentUser];
+            const container = document.getElementById('dailyRewardsHistory');
+            
+            if (!user.dailyRewards || user.dailyRewards.length === 0) {
+                container.innerHTML = '<p style="color:#999;">No daily rewards yet. Start investing!</p>';
+                return;
+            }
+            
+            const last10 = user.dailyRewards.slice(-10).reverse();
+            container.innerHTML = last10.map(reward => `
+                <div style="display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid #eee;">
+                    <span>${new Date(reward.date).toLocaleDateString()}</span>
+                    <span style="color:#27ae60;">+₦${reward.reward.toLocaleString()}</span>
+                </div>
+            `).join('');
+        }
+        
+        function displayLinkedAccounts() {
+            const user = users[currentUser];
+            const container = document.getElementById('linkedAccountsDisplay');
+            
+            if (user.linkedAccounts && user.linkedAccounts.length > 0) {
+                container.innerHTML = user.linkedAccounts.map(acc => `
+                    <div style="display:flex; justify-content:space-between; padding:8px; background:#f8f9fa; border-radius:8px; margin-bottom:8px;">
+                        <span><strong>${getMethodIcon(acc.method)} ${acc.method.toUpperCase()}</strong></span>
+                        <span>${acc.accountIdentifier}</span>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p style="color:#999;">No payment accounts linked yet</p>';
+            }
+        }
+        
+        function getMethodIcon(method) {
+            const icons = { paypal: '💳', moniepoint: '🏦', opay: '📱' };
+            return icons[method] || '💰';
+        }
+        
+        function displayWithdrawalHistory() {
+            const userWithdrawals = withdrawals[currentUser] || [];
+            const container = document.getElementById('withdrawalHistory');
+            
+            if (userWithdrawals.length === 0) {
+                container.innerHTML = '<p style="color:#999;">No withdrawals yet</p>';
+                return;
+            }
+            
+            container.innerHTML = userWithdrawals.slice(-5).reverse().map(w => `
+                <div style="display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid #eee;">
+                    <div>
+                        <strong>${getMethodIcon(w.method)} ${w.method.toUpperCase()}</strong><br>
+                        <small>₦${w.amount.toLocaleString()}</small>
+                    </div>
+                    <div style="text-align:right;">
+                        <span class="status-${w.status}">${w.status}</span><br>
+                        <small>${new Date(w.date).toLocaleDateString()}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // ============ AUTH FUNCTIONS ============
+        function showAuthModal() {
+            document.getElementById('authModal').style.display = 'flex';
+            switchToSignup();
+        }
+        
+        function closeAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+        
+        function switchToLogin() {
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+        
+        function switchToSignup() {
+            document.getElementById('signupForm').classList.remove('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+        }
+        
+        function generateReferralCode(username) {
+            return username.slice(0, 6) + Math.random().toString(36).substring(2, 6).toUpperCase();
+        }
+        
+        function signup() {
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const password = document.getElementById('signupPassword').value;
+            
+            if (!username || !email || !password) {
+                document.getElementById('signupError').innerText = 'Please fill in all fields';
+                return;
+            }
+            
+            if (password.length < 8) {
+                document.getElementById('signupError').innerText = 'Password must be at least 8 characters';
+                return;
+            }
+            
+            if (users[email]) {
+                document.getElementById('signupError').innerText = 'Email already registered';
+                return;
+            }
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const referrer = urlParams.get('ref');
+            
+            users[email
